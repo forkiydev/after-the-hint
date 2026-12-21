@@ -1,10 +1,14 @@
 # After the Hint
 
-What can a learner do a week later without the tutor? This prototype makes a much smaller question reproducible. Given the same practice record, which later answers count under a stated rule?
+A student gets a hint, answers correctly and returns a week later. Their first answer is wrong. They try again after seeing the solution. Which answer should count?
+
+Pick a rule and inspect every record behind the score. The example below follows R02 from a practice question about a missing ticket to a new question about lost keys. You can change the rule, export the result and replay it on a second computer without a server or a model API.
 
 ## Try the counterexample
 
 [Download the standalone demo](https://github.com/forkiydev/after-the-hint/raw/refs/heads/main/index.html) and open index.html in a modern browser. It works offline without an install. Every event is synthetic and every grade is assigned in advance. No Lingza data or application code is included.
+
+![Offline demo showing the first unaided check for record R02, the assisted retry and the five eligible records out of twelve.](demo-r02.png)
 
 1. Select R02. A learner fills the gap on a ticket question with a hint. A week later, on the new question, the first answer is incorrect. A corrected retry cannot replace it.
 2. Select R07. A day-two check precedes a day-seven success. The earlier intervention matters, so the record is outside the seven-day analysis.
