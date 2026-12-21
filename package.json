@@ -1,0 +1,13 @@
+{
+  "name": "after-the-hint",
+  "version": "0.1.0",
+  "type": "commonjs",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test audit.test.js",
+    "replay": "node replay.js"
+  }
+}

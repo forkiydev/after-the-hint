@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>After the Hint | Inspect a tutoring result</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#172f33;font:16px/1.53 "Segoe UI",sans-serif}main{max-width:1160px;margin:auto;padding:0 40px 32px}
+h1,h2,p{margin:0}h1{font:normal clamp(40px,6.6vw,78px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:.32em 0 .24em}h2{font-size:21px;line-height:1.3}
+.mast,header,.row,.filters,.nav,footer,.tagline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mast{border-bottom:1px solid #d5dad4;padding:22px 0 16px}.logo{font-weight:700;letter-spacing:-.04em;font-size:23px}
+.badge,.cap{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:#40615d}
+.badge{color:#7c4900;background:#ffe8b7;border-radius:4px;padding:5px 9px}
+header{margin:18px 0 27px}.intro{color:#485f61;max-width:745px;font-size:18px}
+button,select,.file{font:600 14px "Segoe UI",sans-serif;cursor:pointer;border:1px solid #b9cac8;border-radius:7px;padding:9px 13px;background:#fff;color:#163f40;min-height:40px}
+button:hover,.file:hover,select:hover{border-color:#137c68;background:#f0faf6}button:focus-visible,select:focus-visible,summary:focus-visible,.file:focus-within,a:focus-visible{outline:3px solid #da8b11;outline-offset:3px}
+#download{background:#193e41;color:white;border-color:#193e41}.nav{justify-content:flex-start;gap:9px}.file{position:relative;display:inline-flex;align-items:center;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.filters{justify-content:flex-start;padding:17px 0 19px;border-top:1px solid #d5dad4;gap:12px 24px;font-size:15px}
+.filters label{display:flex;gap:9px;align-items:center;cursor:pointer}input[type=checkbox]{accent-color:#136a60;width:18px;height:18px;margin:0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);background:#163b3e;color:white;border-radius:14px;overflow:hidden}
+.stat{padding:21px 23px}.stat+.stat{border-left:1px solid #476163}.stat .cap{color:#b4dcd1;font-weight:400}.stat:nth-child(2) .num{color:#ffdc94}.num{font:normal 50px/1.18 Georgia,serif;margin:6px 0}
+.stat p{font-size:14px;color:#d9ebe7}.caption{font-size:14px;color:#506460;padding:13px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin:5px 0 22px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:15px 0}
+.tile{display:grid;text-align:left;gap:3px;grid-template-columns:40px 1fr;padding:10px 11px;background:white;border-color:#dbe0dc;font-weight:400;font-size:14px}
+.tile b{grid-column:2/3;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.tile span{grid-row:1/3;font:14px Consolas,monospace;color:#52666b}
+.tile small{grid-column:2/3;font-weight:600;color:#725400;font-size:13px}
+.tile.pass small{color:#0e6b4c}.tile.fail small{color:#9e3941}.tile[aria-pressed=true]{border-color:#19705f;box-shadow:inset 0 0 0 1px #19705f;background:#edf7f0}
+.panel{padding:21px 24px;background:white;border:1px solid #d8dfdb;border-radius:13px;overflow-wrap:anywhere}.panel h2{margin:7px 0}
+.log{border-left:2px solid #c8d7d2;padding-left:17px;margin-top:17px}.log p{margin:4px 0}.answer{font:normal 20px/1.4 Georgia,serif}.log small{color:#536a64}.explain{margin-top:19px;background:#f5f2e7;padding:14px 16px;border-radius:7px;font-size:14px}
+details{border-block:1px solid #d5dad4;padding:13px 2px}summary{cursor:pointer;font-weight:600}li{margin:6px 0}details p{margin:9px 0}footer{margin-top:15px;font-size:14px;color:#566c6d}a{color:#176059}#notice{font-size:14px;margin-bottom:8px;color:#075b48}#notice.error{color:#912235}
+#original{font-size:13px;margin-left:auto}#tabletitle{margin-top:2px}
+@media(max-width:820px){main{padding:0 20px 24px}.grid{grid-template-columns:1fr}.stat{padding:15px}.stat p{font-size:13px}.num{font-size:36px}.tile{grid-template-columns:36px 1fr}.grid{gap:4px}}
+@media(max-width:610px){main{padding:0 14px 20px}.summary{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:2px 6px;padding:12px 15px}.stat+.stat{border-left:0;border-top:1px solid #476163}.num{grid-row:1/3;grid-column:1;font-size:30px}.stat .cap,.stat p{grid-column:2}.mast{gap:7px}.intro{font-size:16px}h1{font-size:43px}.tile{display:flex;flex-direction:column;padding:9px;font-size:13px}.tile small{font-size:12px}.panel{padding:17px 14px}#original{margin-left:0}.filters{gap:12px}.nav{gap:7px}.nav button,.file{font-size:13px;padding:8px 11px}.logo{font-size:21px}}
+</style></head>
+<body><main>
+<div class="mast"><div class="logo">After the Hint</div><div class="badge">Synthetic examples only</div></div>
+<header><div><h1>Can they still do it later?</h1>
+<p class="intro">A tutor can help a learner finish a lesson. To check what the learner can do alone, inspect the first follow-up, including the ones that did not count.</p></div></header>
+<div class="filters">
+<label>Minimum delay <select id="delay"><option value="24">1 day</option><option value="72">3 days</option><option value="168" selected>7 days</option></select></label>
+<label><input id="novel" type="checkbox" checked>Require different prompt text</label>
+<button id="original">Reset example</button></div>
+<div class="summary" aria-live="polite">
+<div class="stat"><div class="cap">Practice · final answer</div><div class="num" id="practice"></div><p id="assisted"></p></div>
+<div class="stat"><div class="cap">Follow-up · unaided</div><div class="num" id="later"></div><p>Correct among eligible first checks.</p></div>
+<div class="stat"><div class="cap">Follow-up coverage</div><div class="num" id="coverage"></div><p id="excluded"></p></div>
+</div>
+<p class="caption">These counts have different denominators. They cannot establish a learning effect. A missing reply stays missing.</p>
+<div class="grid"><section><div class="row"><h2 id="tabletitle">Inspect a record</h2><span class="cap" id="recordCount"></span></div><div class="list" id="list"></div></section>
+<div class="panel" id="detail" aria-live="polite" tabindex="-1"></div></div>
+<div class="nav"><button id="download">Download audit JSON</button><label class="file">Verify &amp; replay JSON<input aria-label="Verify and replay a synthetic audit" id="import" type="file" accept=".json,application/json"></label></div>
+<p class="caption">Everything runs locally. Only use synthetic records. A replay checks the calculation, not where the records came from.</p><div id="notice" role="status"></div>
+<details><summary>How the rule works</summary>
+<ol><li>Count the final practice answer for every record, even when the learner saw an answer or hint. Assistance is labeled by the example author.</li>
+<li>Take the first follow-up for each record, even if it is too early. Never search for a later success. Exclude missing, early, assisted, repeated (if selected) and ungraded checks, in that order. The first reason is used for group counts.</li>
+<li>Compare text after Unicode normalization, lowercasing and whitespace cleanup. A change of words alone does not demonstrate transfer to a new task.</li>
+<li>Count correct responses among eligible first checks, then report coverage separately. No eligible checks means the rate is undefined.</li></ol>
+<p>The sample is fictional. Answers are labeled in advance. No model is grading them. Each record stands for one learner working on one skill. This prototype does not estimate a causal effect or rank tutors.</p>
+<p>The file contains all records, the exact rule, the version and the IDs behind both counts. Change the minimum delay to three days and inspect R10, or turn off the text check and inspect R06.</p>
+</details><footer><span>Research prototype 0.1.0</span><span>Runs offline · No participant data</span></footer>
+</main><script>
+/* After the Hint • local, deterministic replay • no external dependencies */
+'use strict';
+const HintAudit = (() => {
+  const format = 'after-the-hint/1';
+  const version = '0.1.0';
+  const standard = Object.freeze({minimumHours:168, requireDifferentPrompt:true});
+  const reasons = Object.freeze({
+    pass:'Correct', fail:'Incorrect', missing:'No follow-up',
+    early:'Too early', aided:'Help at follow-up', repeat:'Prompt repeated', unscored:'No grade'
+  });
+  const check = (v, msg) => {if (!v) throw new Error(msg)};
+  const strict = (obj, fields) => {
+    check(obj && Object.getPrototypeOf(obj)===Object.prototype &&
+      JSON.stringify(Object.keys(obj).sort())===JSON.stringify(fields.split(' ').sort()),
+      'Unexpected or missing fields. See the input format.');
+  };
+  const clean = s => s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
+  function validateTurn(turn,isCheck) {
+    strict(turn, 'prompt answer help result'+(isCheck?' hours':''));
+    for (const field of ['prompt','answer']) {
+      const t=turn[field];
+      check(typeof t==='string' && t.trim().length && t.length<=400, 'Invalid prompt or response');
+    }
+    check(['none','hint','answer'].includes(turn.help), 'Unknown assistance label');
+    check(['correct','incorrect',...(isCheck?['unscored']:[])].includes(turn.result), 'Unknown grade');
+    if (isCheck) check(Number.isSafeInteger(turn.hours) && turn.hours>=0, 'Invalid time since practice');
+  }
+  function evaluate(traces,rule=standard) {
+    strict(rule,'minimumHours requireDifferentPrompt');
+    check(Number.isInteger(rule.minimumHours)&&rule.minimumHours>=0&&rule.minimumHours<=8760&&
+      typeof rule.requireDifferentPrompt==='boolean','Invalid follow-up rule');
+    check(Array.isArray(traces)&&traces.length>0&&traces.length<=500,'Expected 1 to 500 records');
+    const seen=new Set(), excluded={}, decisions=[], practiceIds=[], assistedIds=[], numerator=[], denominator=[];
+    for (const t of traces) {
+      strict(t,'id skill practice checks');
+      check(typeof t.id==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(t.id)&&!seen.has(t.id),'Invalid or duplicate ID');
+      seen.add(t.id);
+      check(typeof t.skill==='string'&&t.skill.trim().length&&t.skill.length<100, 'Missing skill');
+      validateTurn(t.practice,false);
+      check(Array.isArray(t.checks)&&t.checks.length<=100,'Bad follow-up list');
+      let last=-1;
+      for(const obs of t.checks){
+        validateTurn(obs,true);
+        check(obs.hours>last,'Follow-ups must be strictly ordered by elapsed hours');
+        last=obs.hours;
+      }
+      if(t.practice.result==='correct'){
+        practiceIds.push(t.id);
+        if(t.practice.help!=='none')assistedIds.push(t.id);
+      }
+      // Only the very first check is eligible. A later retry cannot replace it.
+      const probe=t.checks[0], reasonsHere=[];
+      if(!probe) reasonsHere.push('missing');
+      else{
+        if(probe.hours<rule.minimumHours)reasonsHere.push('early');
+        if(probe.help!=='none')reasonsHere.push('aided');
+        if(rule.requireDifferentPrompt && clean(probe.prompt)===clean(t.practice.prompt))reasonsHere.push('repeat');
+        if(probe.result==='unscored')reasonsHere.push('unscored');
+      }
+      let status=reasonsHere[0];
+      if(status) (excluded[status]??=[]).push(t.id);
+      else {
+        denominator.push(t.id);
+        status=probe.result==='correct'?'pass':'fail';
+        if(status==='pass')numerator.push(t.id);
+      }
+      decisions.push({id:t.id,status,exclusions:reasonsHere,ignoredRetries:Math.max(0,t.checks.length-1)});
+    }
+    const ratio=(n,d)=>({count:n,total:d,fraction:d?n/d:null});
+    return {
+      practice:{...ratio(practiceIds.length,traces.length),correct:practiceIds,assistedCorrect:assistedIds},
+      followup:{...ratio(numerator.length,denominator.length),numerator,denominator,excluded},
+      coverage:ratio(denominator.length,traces.length),decisions
+    };
+  }
+  const pack=(traces,rule=standard)=>({
+    format,version,source:'synthetic',rule:{...rule},traces:JSON.parse(JSON.stringify(traces)),result:evaluate(traces,rule)
+  });
+  const sorted=v=> Array.isArray(v)?v.map(sorted):v&&typeof v==='object'?
+    Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+  const verify=packet=>{
+    strict(packet,'format version source rule traces result');
+    check(packet.format===format && packet.version===version && packet.source==='synthetic','Unsupported packet type or version');
+    const actual=pack(packet.traces,packet.rule);
+    check(JSON.stringify(sorted(actual.result))===JSON.stringify(sorted(packet.result)),
+      'The reported results differ from the replay.');
+    return actual;
+  };
+  return Object.freeze({format,version,standard,reasons,evaluate,pack,verify});
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=HintAudit;
+
+const example=[
+  {
+    "id": "R01",
+    "skill": "Accept an invitation",
+    "practice": {
+      "prompt": "Movie tonight?",
+      "answer": "I'm down.",
+      "help": "answer",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 168,
+        "prompt": "Lunch after class?",
+        "answer": "I'm in.",
+        "help": "none",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "skill": "Present perfect",
+    "practice": {
+      "prompt": "The ticket is gone. What happened?",
+      "answer": "I have lost my ticket.",
+      "help": "hint",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 174,
+        "prompt": "No keys. Explain why you're locked out.",
+        "answer": "I have lose my key.",
+        "help": "none",
+        "result": "incorrect"
+      },
+      {
+        "hours": 175,
+        "prompt": "Where is the key?",
+        "answer": "I've lost my key.",
+        "help": "answer",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "skill": "Offer help",
+    "practice": {
+      "prompt": "A classmate is carrying three bags.",
+      "answer": "Can I help?",
+      "help": "none",
+      "result": "correct"
+    },
+    "checks": []
+  },
+  {
+    "id": "R04",
+    "skill": "Ask for a price",
+    "practice": {
+      "prompt": "How do you ask the cost of a shirt?",
+      "answer": "How much is it?",
+      "help": "answer",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 170,
+        "prompt": "Ask the cost of an umbrella.",
+        "answer": "How much is it?",
+        "help": "hint",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "skill": "Quantity",
+    "practice": {
+      "prompt": "Order a small amount of water.",
+      "answer": "A little water, please.",
+      "help": "none",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 192,
+        "prompt": "Ask for a small amount of milk.",
+        "answer": "A little milk, please.",
+        "help": "none",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "skill": "Past tense",
+    "practice": {
+      "prompt": "Tell me what you did last Sunday.",
+      "answer": "I went to the park.",
+      "help": "hint",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 169,
+        "prompt": "Tell me what you did last Sunday.",
+        "answer": "I went to the park.",
+        "help": "none",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "skill": "Advice",
+    "practice": {
+      "prompt": "Give a tired friend advice.",
+      "answer": "You should rest.",
+      "help": "answer",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 48,
+        "prompt": "Give advice to someone with a broken laptop.",
+        "answer": "You should get it fixed.",
+        "help": "none",
+        "result": "correct"
+      },
+      {
+        "hours": 170,
+        "prompt": "Your bike has a flat tire. What next?",
+        "answer": "You should change it.",
+        "help": "none",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "skill": "Ask for directions",
+    "practice": {
+      "prompt": "Ask a local where the station is.",
+      "answer": "How do I get to the station?",
+      "help": "none",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 190,
+        "prompt": "Ask a local how to reach a library.",
+        "answer": "How do I get to the library?",
+        "help": "none",
+        "result": "unscored"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "skill": "Ask for repetition",
+    "practice": {
+      "prompt": "Ask the speaker to repeat a name you missed.",
+      "answer": "My name is Alex.",
+      "help": "none",
+      "result": "incorrect"
+    },
+    "checks": [
+      {
+        "hours": 172,
+        "prompt": "You missed an address. Ask politely.",
+        "answer": "Could you say that again?",
+        "help": "none",
+        "result": "correct"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "skill": "Compare two things",
+    "practice": {
+      "prompt": "A bus costs less than a taxi.",
+      "answer": "The bus is cheaper.",
+      "help": "answer",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 163,
+        "prompt": "A plane is quicker than a ferry. Compare them.",
+        "answer": "The plane is more fast.",
+        "help": "none",
+        "result": "incorrect"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "skill": "Future plans",
+    "practice": {
+      "prompt": "What are you doing next Friday?",
+      "answer": "I'm going to travel.",
+      "help": "none",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 181,
+        "prompt": "What is your plan for the holiday?",
+        "answer": "I visit yesterday.",
+        "help": "none",
+        "result": "incorrect"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "skill": "Make a request",
+    "practice": {
+      "prompt": "Ask for the salt.",
+      "answer": "Could you pass the salt?",
+      "help": "hint",
+      "result": "correct"
+    },
+    "checks": [
+      {
+        "hours": 172,
+        "prompt": "Ask for a pencil.",
+        "answer": "Could you lend me a pencil?",
+        "help": "answer",
+        "result": "correct"
+      }
+    ]
+  }
+];
+
+const el = id=>document.getElementById(id);
+let traces=example,selected='R02',packet;
+function put(root,tag,str,cls){
+ const node=document.createElement(tag);node.textContent=str;
+ if(cls)node.className=cls;
+ root.append(node);
+ return node;
+}
+const fmt=m=>m.count+' / '+m.total;
+const assistance={none:'no assistance',hint:'a hint was given',answer:'answer was supplied'};
+const explain={
+ pass:'Included. The first follow-up met the rule and was labeled correct.',
+ fail:'Included. The first follow-up met the rule and was labeled incorrect.',
+ early:'The first check happened before the minimum delay. Counting a later check would hide an extra practice opportunity.',
+ missing:'No follow-up is on record. Absence of a response is not a wrong answer.',
+ aided:'The learner received help at the follow-up, so it cannot count as independent.',
+ repeat:'The prompt text was repeated. Disable the different-text rule to count this check.',
+ unscored:'This answer has no recorded grade. It stays out of the denominator.'
+};
+function turn(p,t,label){
+ const div=put(p,'div','','log');
+ put(div,'div',label,'cap');put(div,'p',t.prompt);
+ put(div,'p','“'+t.answer+'”','answer');
+ put(div,'small',t.result+' · '+assistance[t.help]);
+}
+function detail(i){
+ const p=el('detail'),t=traces[i],d=packet.result.decisions[i];
+ p.replaceChildren();put(p,'p',d.id+' / '+HintAudit.reasons[d.status],'cap');
+ put(p,'h2',t.skill);turn(p,t.practice,'Practice · final answer');
+ t.checks.forEach((v,j)=>turn(p,v,(j?'Retry · ignored':'First check')+' · '+v.hours+' h later'));
+ const more=d.exclusions.slice(1).map(code=>HintAudit.reasons[code]).join(', ');
+ put(p,'p',explain[d.status]+(more?' Other exclusions include '+more+'.':'')+
+  (d.ignoredRetries?' Later attempts do not change this result.':''),'explain');
+}
+function render(){
+ let rule={minimumHours:Number(el('delay').value),requireDifferentPrompt:el('novel').checked};
+ packet=HintAudit.pack(traces,rule);
+ const {practice,followup,coverage,decisions}=packet.result;
+ el('practice').textContent=fmt(practice);el('assisted').textContent=practice.assistedCorrect.length+' correct after help during practice.';
+ el('later').textContent=followup.total?fmt(followup):'N/A';el('coverage').textContent=fmt(coverage);
+ el('excluded').textContent=(coverage.total-coverage.count)+' records outside the rule.';
+ el('recordCount').textContent=traces.length+' records';
+ const list=el('list');list.replaceChildren();
+ let idx=traces.findIndex(t=>t.id===selected);if(idx<0)idx=0;selected=traces[idx].id;
+ traces.forEach((t,i)=>{
+   const d=decisions[i],btn=put(list,'button','','tile '+d.status);
+   btn.setAttribute('aria-pressed',String(i===idx));btn.setAttribute('aria-controls','detail');
+   put(btn,'span',d.id);put(btn,'b',t.skill);put(btn,'small',HintAudit.reasons[d.status]);
+   btn.onclick=()=>{
+     list.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+     selected=t.id;btn.setAttribute('aria-pressed','true');detail(i);
+     if(innerWidth<821){el('detail').focus({preventScroll:true});el('detail').scrollIntoView({block:'start'});}
+   };
+ });
+ detail(idx);
+}
+function displayRule(rule){
+ let select=el('delay');select.querySelector('.fromFile')?.remove();
+ if(![24,72,168].includes(rule.minimumHours)){
+   const option=put(select,'option',rule.minimumHours+' h','fromFile');option.value=rule.minimumHours;
+ }
+ select.value=String(rule.minimumHours);el('novel').checked=rule.requireDifferentPrompt;
+}
+function notice(msg='',err=false){el('notice').className=err?'error':'';el('notice').textContent=msg;}
+el('original').onclick=()=>{traces=example;selected='R02';displayRule(HintAudit.standard);notice();render();};
+el('delay').onchange=el('novel').onchange=()=>{notice();render();};
+el('download').onclick=()=>{
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)+'\n'],{type:'application/json'}));
+ link.href=url;link.download='after-the-hint-'+packet.rule.minimumHours+'h.json';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
+};
+el('import').onchange=async e=>{
+ const input=e.target,file=input.files[0];if(!file)return;
+ try{
+  if(file.size>1000000)throw Error('Use a JSON file smaller than 1 MB.');
+  const verified=HintAudit.verify(JSON.parse(await file.text()));
+  traces=verified.traces;selected=traces[0].id;displayRule(verified.rule);render();
+  notice('Replayed successfully. All counts, exclusions and IDs match the saved result.');
+ }catch(err){
+  notice('Could not replay. '+(err instanceof SyntaxError?'The file is not valid JSON.':err.message),true);
+ }finally{input.value='';}
+};
+render();
+</script></body></html>

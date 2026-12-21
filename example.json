@@ -1,0 +1,403 @@
+{
+  "format": "after-the-hint/1",
+  "version": "0.1.0",
+  "source": "synthetic",
+  "rule": {
+    "minimumHours": 168,
+    "requireDifferentPrompt": true
+  },
+  "traces": [
+    {
+      "id": "R01",
+      "skill": "Accept an invitation",
+      "practice": {
+        "prompt": "Movie tonight?",
+        "answer": "I'm down.",
+        "help": "answer",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 168,
+          "prompt": "Lunch after class?",
+          "answer": "I'm in.",
+          "help": "none",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "skill": "Present perfect",
+      "practice": {
+        "prompt": "The ticket is gone. What happened?",
+        "answer": "I have lost my ticket.",
+        "help": "hint",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 174,
+          "prompt": "No keys. Explain why you're locked out.",
+          "answer": "I have lose my key.",
+          "help": "none",
+          "result": "incorrect"
+        },
+        {
+          "hours": 175,
+          "prompt": "Where is the key?",
+          "answer": "I've lost my key.",
+          "help": "answer",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "skill": "Offer help",
+      "practice": {
+        "prompt": "A classmate is carrying three bags.",
+        "answer": "Can I help?",
+        "help": "none",
+        "result": "correct"
+      },
+      "checks": []
+    },
+    {
+      "id": "R04",
+      "skill": "Ask for a price",
+      "practice": {
+        "prompt": "How do you ask the cost of a shirt?",
+        "answer": "How much is it?",
+        "help": "answer",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 170,
+          "prompt": "Ask the cost of an umbrella.",
+          "answer": "How much is it?",
+          "help": "hint",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "skill": "Quantity",
+      "practice": {
+        "prompt": "Order a small amount of water.",
+        "answer": "A little water, please.",
+        "help": "none",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 192,
+          "prompt": "Ask for a small amount of milk.",
+          "answer": "A little milk, please.",
+          "help": "none",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "skill": "Past tense",
+      "practice": {
+        "prompt": "Tell me what you did last Sunday.",
+        "answer": "I went to the park.",
+        "help": "hint",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 169,
+          "prompt": "Tell me what you did last Sunday.",
+          "answer": "I went to the park.",
+          "help": "none",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "skill": "Advice",
+      "practice": {
+        "prompt": "Give a tired friend advice.",
+        "answer": "You should rest.",
+        "help": "answer",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 48,
+          "prompt": "Give advice to someone with a broken laptop.",
+          "answer": "You should get it fixed.",
+          "help": "none",
+          "result": "correct"
+        },
+        {
+          "hours": 170,
+          "prompt": "Your bike has a flat tire. What next?",
+          "answer": "You should change it.",
+          "help": "none",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "skill": "Ask for directions",
+      "practice": {
+        "prompt": "Ask a local where the station is.",
+        "answer": "How do I get to the station?",
+        "help": "none",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 190,
+          "prompt": "Ask a local how to reach a library.",
+          "answer": "How do I get to the library?",
+          "help": "none",
+          "result": "unscored"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "skill": "Ask for repetition",
+      "practice": {
+        "prompt": "Ask the speaker to repeat a name you missed.",
+        "answer": "My name is Alex.",
+        "help": "none",
+        "result": "incorrect"
+      },
+      "checks": [
+        {
+          "hours": 172,
+          "prompt": "You missed an address. Ask politely.",
+          "answer": "Could you say that again?",
+          "help": "none",
+          "result": "correct"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "skill": "Compare two things",
+      "practice": {
+        "prompt": "A bus costs less than a taxi.",
+        "answer": "The bus is cheaper.",
+        "help": "answer",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 163,
+          "prompt": "A plane is quicker than a ferry. Compare them.",
+          "answer": "The plane is more fast.",
+          "help": "none",
+          "result": "incorrect"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "skill": "Future plans",
+      "practice": {
+        "prompt": "What are you doing next Friday?",
+        "answer": "I'm going to travel.",
+        "help": "none",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 181,
+          "prompt": "What is your plan for the holiday?",
+          "answer": "I visit yesterday.",
+          "help": "none",
+          "result": "incorrect"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "skill": "Make a request",
+      "practice": {
+        "prompt": "Ask for the salt.",
+        "answer": "Could you pass the salt?",
+        "help": "hint",
+        "result": "correct"
+      },
+      "checks": [
+        {
+          "hours": 172,
+          "prompt": "Ask for a pencil.",
+          "answer": "Could you lend me a pencil?",
+          "help": "answer",
+          "result": "correct"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "practice": {
+      "count": 11,
+      "total": 12,
+      "fraction": 0.9166666666666666,
+      "correct": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "assistedCorrect": [
+        "R01",
+        "R02",
+        "R04",
+        "R06",
+        "R07",
+        "R10",
+        "R12"
+      ]
+    },
+    "followup": {
+      "count": 3,
+      "total": 5,
+      "fraction": 0.6,
+      "numerator": [
+        "R01",
+        "R05",
+        "R09"
+      ],
+      "denominator": [
+        "R01",
+        "R02",
+        "R05",
+        "R09",
+        "R11"
+      ],
+      "excluded": {
+        "missing": [
+          "R03"
+        ],
+        "aided": [
+          "R04",
+          "R12"
+        ],
+        "repeat": [
+          "R06"
+        ],
+        "early": [
+          "R07",
+          "R10"
+        ],
+        "unscored": [
+          "R08"
+        ]
+      }
+    },
+    "coverage": {
+      "count": 5,
+      "total": 12,
+      "fraction": 0.4166666666666667
+    },
+    "decisions": [
+      {
+        "id": "R01",
+        "status": "pass",
+        "exclusions": [],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R02",
+        "status": "fail",
+        "exclusions": [],
+        "ignoredRetries": 1
+      },
+      {
+        "id": "R03",
+        "status": "missing",
+        "exclusions": [
+          "missing"
+        ],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R04",
+        "status": "aided",
+        "exclusions": [
+          "aided"
+        ],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R05",
+        "status": "pass",
+        "exclusions": [],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R06",
+        "status": "repeat",
+        "exclusions": [
+          "repeat"
+        ],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R07",
+        "status": "early",
+        "exclusions": [
+          "early"
+        ],
+        "ignoredRetries": 1
+      },
+      {
+        "id": "R08",
+        "status": "unscored",
+        "exclusions": [
+          "unscored"
+        ],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R09",
+        "status": "pass",
+        "exclusions": [],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R10",
+        "status": "early",
+        "exclusions": [
+          "early"
+        ],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R11",
+        "status": "fail",
+        "exclusions": [],
+        "ignoredRetries": 0
+      },
+      {
+        "id": "R12",
+        "status": "aided",
+        "exclusions": [
+          "aided"
+        ],
+        "ignoredRetries": 0
+      }
+    ]
+  }
+}
